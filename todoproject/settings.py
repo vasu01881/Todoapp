@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-h$#6tf=u792t)d^+5n#xon5r_2p+03p#pv^g1oo_ab!g&*v-#)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'codewithvasu.pythonanywhere.com']
 
 
 # Application definition
@@ -120,6 +120,8 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / "static"
 ]
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'task_list'
