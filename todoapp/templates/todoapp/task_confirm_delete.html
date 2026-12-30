@@ -1,0 +1,70 @@
+{% extends 'todoapp/base.html' %}
+
+{% block title %}Delete Task — Todo App{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 580px;">
+    <div class="mb-3">
+        <a href="{% url 'task_list' %}" class="text-decoration-none small fw-semibold text-secondary d-inline-flex align-items-center gap-1">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Task List
+        </a>
+    </div>
+
+    <div class="app-card overflow-hidden border-danger-subtle">
+        <div class="px-4 py-3 bg-danger text-white d-flex align-items-center gap-3">
+            <span class="delete-icon-wrap" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                </svg>
+            </span>
+            <div>
+                <h1 class="h4 fw-bold mb-0">Confirm Delete</h1>
+                <p class="small mb-0 opacity-75">Yeh action undo nahi kiya ja sakta.</p>
+            </div>
+        </div>
+
+        <div class="p-4">
+            <p class="text-secondary mb-3">Kya aap sure ho ki aap yeh task hamesha ke liye delete karna chahte ho?</p>
+
+            <div class="p-3 bg-light border rounded-3 mb-4">
+                <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                    <h2 class="h5 fw-semibold mb-0 text-break {% if task.completed %}text-decoration-line-through text-muted{% else %}text-dark{% endif %}">
+                        {{ task.title }}
+                    </h2>
+                    {% if task.completed %}
+                        <span class="badge rounded-pill text-bg-success-subtle text-success-emphasis border border-success-subtle">Completed</span>
+                    {% else %}
+                        <span class="badge rounded-pill text-bg-warning-subtle text-warning-emphasis border border-warning-subtle">Pending</span>
+                    {% endif %}
+                </div>
+
+                {% if task.description %}
+                    <p class="text-secondary small mb-2 text-break">{{ task.description }}</p>
+                {% endif %}
+
+                <div class="text-muted" style="font-size: 0.78rem;">
+                    Created: {{ task.created_at|date:"d M Y, h:i A" }}
+                </div>
+            </div>
+
+            <form method="post" class="d-flex justify-content-end gap-2">
+                {% csrf_token %}
+                <a href="{% url 'task_list' %}" class="btn btn-outline-secondary px-4 fw-medium">
+                    Cancel
+                </a>
+                <button type="submit" class="btn btn-danger px-4 fw-semibold">
+                    Yes, Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

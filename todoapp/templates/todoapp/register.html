@@ -1,0 +1,66 @@
+{% extends 'todoapp/base.html' %}
+
+{% block title %}Register — Todo App{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="app-card p-4 p-md-5">
+        <div class="text-center mb-4">
+            <div class="auth-icon mb-3" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                    <line x1="23" y1="11" x2="17" y2="11"></line>
+                </svg>
+            </div>
+            <h1 class="h4 fw-bold mb-1">Create Account</h1>
+            <p class="text-muted small mb-0">Naya account banao aur apni todo list shuru karo.</p>
+        </div>
+
+        <form method="post" action="{% url 'register' %}" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger py-2 px-3 small rounded-3 mb-3" role="alert">
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="mb-3 form-field-wrap">
+                    <label for="{{ field.id_for_label }}" class="form-label fw-semibold small text-secondary mb-1">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="helptext">{{ field.help_text|safe }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">
+                            {% for error in field.errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-indigo w-100 py-2 fw-semibold mt-2">
+                Create Account
+            </button>
+        </form>
+
+        <hr class="my-4 opacity-25">
+
+        <p class="text-center text-muted small mb-0">
+            Pehle se account hai?
+            <a href="{% url 'login' %}" class="fw-semibold text-decoration-none" style="color: #4f46e5;">
+                Login karo
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

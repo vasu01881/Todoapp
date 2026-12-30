@@ -1,0 +1,77 @@
+{% extends 'todoapp/base.html' %}
+
+{% block title %}{% if form.instance.pk %}Edit Task{% else %}Add Task{% endif %} — Todo App{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 640px;">
+    <div class="mb-3">
+        <a href="{% url 'task_list' %}" class="text-decoration-none small fw-semibold text-secondary d-inline-flex align-items-center gap-1">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Task List
+        </a>
+    </div>
+
+    <div class="app-card overflow-hidden">
+        <div class="px-4 py-3 border-bottom bg-light-subtle d-flex align-items-center justify-content-between gap-2">
+            <div>
+                <h1 class="h4 fw-bold mb-0">
+                    {% if form.instance.pk %}Edit Task{% else %}Add New Task{% endif %}
+                </h1>
+                <p class="text-muted small mb-0 mt-1">
+                    {% if form.instance.pk %}Task ki details update karke save karo.{% else %}Naya task likho aur list mein add karo.{% endif %}
+                </p>
+            </div>
+            {% if form.instance.pk %}
+                <span class="badge rounded-pill" style="background-color: #eef2ff; color: #4f46e5;">
+                    #{{ form.instance.pk }}
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="p-4">
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger py-2 px-3 small rounded-3 mb-3" role="alert">
+                        {% for error in form.non_field_errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="mb-3 form-field-wrap">
+                        <label for="{{ field.id_for_label }}" class="form-label fw-semibold small text-secondary mb-1">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="helptext">{{ field.help_text|safe }}</div>
+                        {% endif %}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">
+                                {% for error in field.errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <div class="d-flex justify-content-end gap-2 pt-3 mt-2 border-top">
+                    <a href="{% url 'task_list' %}" class="btn btn-outline-secondary px-4 fw-medium">
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-indigo px-4 fw-semibold">
+                        {% if form.instance.pk %}Update Task{% else %}Save Task{% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

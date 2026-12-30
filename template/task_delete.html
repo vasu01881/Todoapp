@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Task — TaskFlow{% endblock %}
+
+{% block content %}
+<a href="{% url 'task_list' %}" class="back-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    Back to Tasks
+</a>
+
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Delete Task</h2>
+            <p class="card-subtitle">Kya aap sach mein yeh task delete karna chahte ho?</p>
+        </div>
+    </div>
+
+    <div class="callout callout-danger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <div>
+            <strong>Dhyan do:</strong> Ek baar delete hone ke baad yeh task wapas recover nahi hoga.
+        </div>
+    </div>
+
+    <div class="task-preview">
+        {% if task %}
+            {{ task.title }}
+        {% elif id %}
+            Task #{{ id }}
+        {% else %}
+            Selected Task
+        {% endif %}
+    </div>
+
+    <form method="POST" class="form-actions">
+        {% csrf_token %}
+        <a href="{% url 'task_list' %}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+            </svg>
+            Yes, Delete
+        </button>
+    </form>
+</section>
+{% endblock %}
